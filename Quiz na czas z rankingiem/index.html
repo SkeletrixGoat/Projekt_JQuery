@@ -126,7 +126,7 @@ let konc = "";
 
 function pokazPytanie(){
 
-    if(numerPytania >= 2){
+    if(numerPytania >= 10){
 
         clearInterval(timer);
 
@@ -152,7 +152,7 @@ function pokazPytanie(){
         while(i < blednie.length){
             $("#blad").append(
                 "<h5>" + blednie[i].pytanie + "</h5>" +
-                "<p>" + blednie[i].odpowiedzi[blednie[i].poprawna_indeks] + "</p>"
+                "<p>" + "poprawna odpowiedź: " + blednie[i].odpowiedzi[blednie[i].poprawna_indeks] + "</p>"
             );
             i++
         }
@@ -332,6 +332,7 @@ function pokazPytanie(){
             <div id="poleWynik" hidden>
                 <h2>Koniec quizu!</h2>
                 <h3 id="wynik"></h3>
+                <h2>Błędne odpowiedzi:</h2>
                 <p id="blad"></p>
             </div>
 
