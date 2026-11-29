@@ -114,15 +114,19 @@
 ];
 
     
-       let wylosowaneIndeksy = [];
+let wylosowaneIndeksy = [];
+let blednie = [];
 let numerPytania = 0;
 let wynik = 0;
 let timer;
 let czasPozostaly = 15;
+let poprawne = 0;
+let konc = "";
+
 
 function pokazPytanie(){
 
-    if(numerPytania >= 10){
+    if(numerPytania >= 2){
 
         clearInterval(timer);
 
@@ -130,7 +134,28 @@ function pokazPytanie(){
 
         $("#poleWynik").prop("hidden", false);
 
-        $("#wynik").text("Twój wynik: " + wynik + "/250");
+        
+        if(poprawne < 1){
+            konc = "pytań";
+        }else if(poprawne == 1){
+            konc = "pytanie";
+        }else if(poprawne > 1 && poprawne < 5){
+            konc = "pytania";
+        }else if(poprawne > 4){
+            konc = "pytań";
+        }
+
+        
+
+        $("#wynik").text("Twój wynik: " + wynik + "/250" + "   Odpowiedziałeś/aś poprawnie na: " + poprawne + " " + konc);
+        let i = 0;
+        while(i < blednie.length){
+            $("#blad").append(
+                "<h5>" + blednie[i].pytanie + "</h5>" +
+                "<p>" + blednie[i].odpowiedzi[blednie[i].poprawna_indeks] + "</p>"
+            );
+            i++
+        }
 
         $("#licznikCzasu").text("0");
         $("#pasekCzasu").css("width", "0%");
@@ -203,9 +228,12 @@ function pokazPytanie(){
         if(parseInt($(this).val()) == losowePytanie.poprawna_indeks){
 
             wynik += 10 + czasPozostaly;
+            poprawne++;
  
         }else{
-            $(this).parent().addClass("zle")
+            $(this).parent().addClass("zle");
+            blednie[blednie.length] = losowePytanie;
+            
         }
         $("#polePytanie input[name='odp'][value='" + losowePytanie.poprawna_indeks + "']").parent().addClass("dobrze");
         setTimeout(function(){
@@ -232,6 +260,7 @@ function pokazPytanie(){
 
             numerPytania = 0;
             wynik = 0;
+            poprawne = 0;
 
 
 
@@ -303,6 +332,7 @@ function pokazPytanie(){
             <div id="poleWynik" hidden>
                 <h2>Koniec quizu!</h2>
                 <h3 id="wynik"></h3>
+                <p id="blad"></p>
             </div>
 
     </div>
