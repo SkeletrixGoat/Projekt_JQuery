@@ -131,20 +131,21 @@ if (zapisanyRanking != null) {
     ranking = JSON.parse(zapisanyRanking);
 }
 
-$("#ranking").html("");
+$("#listaRankingu").html("");
 
 for (let i = 0; i < ranking.length; i++) {
-    $("#ranking").append(
-        `<p>
-             ${i + 1}. ${ranking[i].imie} - ${ranking[i].wynik} pkt
-        </p>`
-);
+    $("#listaRankingu").append(
+        `<div class="d-flex justify-content-between border-bottom p-2">
+            <span>${i + 1}. ${ranking[i].imie}</span>
+            <strong>${ranking[i].wynik} pkt</strong>
+        </div>`
+    );
 }
 
 
 function pokazPytanie(){
 
-    if(numerPytania >= 1){
+    if(numerPytania >= 10){
 
         clearInterval(timer);
 
@@ -260,6 +261,8 @@ function pokazPytanie(){
 
 
     $("#polePytanie").on("change", "input[name='odp']", function(){
+        
+        $("#polePytanie input[name='odp']").prop("disabled", true);
 
         clearInterval(timer);
 
@@ -361,15 +364,16 @@ function pokazPytanie(){
             body { font-family: Arial, sans-serif; max-width: 640px; margin: 25px auto; }
             .dobrze { background-color: green; font-weight: bold; }
             .zle { background-color: red; font-weight: bold; }
+            #ranking {background-color: #f1f1f1; border-radius: 10px; padding: 15px; }
         </style>
 </head>
 <body>
 
     <div class="container-fluid text-center">
         <button id="przyciskStart" class="btn btn-primary">Graj</button>
-        <div id="ranking">
-            <hr>
-            <h3>Top 5 wyników</h3>
+       <div id="ranking" class="mt-4 mx-auto" style="max-width: 350px;">
+        <h3 class="mb-3">TOP 5 wyników</h3>
+        <div id="listaRankingu"></div>
         </div>
         <button id="przyciskLosuj" class="btn btn-primary" hidden>Losuj pytanie</button>
         <br>
