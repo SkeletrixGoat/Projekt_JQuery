@@ -122,13 +122,53 @@ let timer;
 let czasPozostaly = 15;
 let poprawne = 0;
 let konc = "";
+let imie = "";
+let ranking = [];
+
+let zapisanyRanking = localStorage.getItem("ranking");
+
+if (zapisanyRanking != null) {
+    ranking = JSON.parse(zapisanyRanking);
+}
+
+$("#ranking").html("");
+
+for (let i = 0; i < ranking.length; i++) {
+    $("#ranking").append(
+        `<p>
+             ${i + 1}. ${ranking[i].imie} - ${ranking[i].wynik} pkt
+        </p>`
+);
+}
 
 
 function pokazPytanie(){
 
-    if(numerPytania >= 10){
+    if(numerPytania >= 1){
 
         clearInterval(timer);
+
+        ranking.push({
+                    imie: imie,
+                    wynik: wynik
+                });
+
+                for (let i = 0; i < ranking.length; i++) {
+                    for (let j = 0; j < ranking.length-1; j++) {
+                        if(ranking[j].wynik < ranking[j+1].wynik) {
+
+                            let pomocniczy = ranking[j];
+                            ranking[j] = ranking[j+1];
+                            ranking[j+1] = pomocniczy;
+                        }
+                    }
+                }
+
+                if (ranking.length > 5) {
+                    ranking.length = 5;
+                }
+
+                localStorage.setItem("ranking", JSON.stringify(ranking));
 
         $("#polePytanie").prop("hidden", true);
 
@@ -246,6 +286,17 @@ function pokazPytanie(){
 
     });
 
+    $("#przyciskStart").on("click", function(){
+        imie = prompt("Podaj imię").trim();
+        if(imie.length >= 3){
+            $("#przyciskStart").prop("hidden", true)
+            $("#przyciskLosuj").prop("hidden", false)
+            $("#ranking").prop("hidden", true)
+        }else{
+            alert("Długość imienia powinna wynosić minimum 3 znaki")
+        }
+    })
+
 
     $("#przyciskLosuj").on("click", function(){
 
@@ -315,7 +366,12 @@ function pokazPytanie(){
 <body>
 
     <div class="container-fluid text-center">
-        <button id="przyciskLosuj" class="btn btn-primary">Losuj pytanie</button>
+        <button id="przyciskStart" class="btn btn-primary">Graj</button>
+        <div id="ranking">
+            <hr>
+            <h3>Top 5 wyników</h3>
+        </div>
+        <button id="przyciskLosuj" class="btn btn-primary" hidden>Losuj pytanie</button>
         <br>
         <div class="container-fluid active" hidden>
 
